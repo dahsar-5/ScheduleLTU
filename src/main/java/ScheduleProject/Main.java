@@ -1,5 +1,5 @@
 
-package View;
+package ScheduleProject;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
