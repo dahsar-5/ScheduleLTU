@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ScheduleProject.Presenter">
    <children>
       <Label text="Schedule Transfer">
          <font>
@@ -23,10 +23,10 @@
             <VBox alignment="BOTTOM_LEFT" prefWidth="649.0">
                <children>
                   <Label text="TimeEdit URL" />
-                  <TextField promptText="Paste TimeEdit schedule URL" />
+                  <TextField fx:id="timeEditUrlField" promptText="Paste TimeEdit schedule URL" />
                </children>
             </VBox>
-            <Button mnemonicParsing="false" text="Load Schedule" />
+            <Button fx:id="loadScheduleButton" mnemonicParsing="false" text="Load Schedule" />
          </children>
          <padding>
             <Insets top="15.0" />
@@ -39,8 +39,8 @@
                   <Label text="Select" />
                   <HBox prefHeight="83.0" prefWidth="280.0" spacing="10.0">
                      <children>
-                        <Button mnemonicParsing="false" prefWidth="75.0" text="All" />
-                        <Button mnemonicParsing="false" prefWidth="75.0" text="None" />
+                        <Button fx:id="selectAllButton" mnemonicParsing="false" prefWidth="75.0" text="All" />
+                        <Button fx:id="selectNoneButton" mnemonicParsing="false" prefWidth="75.0" text="None" />
                      </children>
                   </HBox>
                </children>
@@ -48,8 +48,8 @@
             <Region prefWidth="200.0" HBox.hgrow="ALWAYS" />
             <VBox alignment="CENTER_RIGHT" prefWidth="300.0">
                <children>
-                  <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="170.0" text="Transfer to Canvas" />
-                  <Label alignment="CENTER_RIGHT" prefWidth="300.0" text="Selected events: 0">
+                  <Button fx:id="transferToCanvasButton" mnemonicParsing="false" prefHeight="25.0" prefWidth="170.0" text="Transfer to Canvas" />
+                  <Label fx:id="selectedEventsLabel" alignment="CENTER_RIGHT" prefWidth="300.0" text="Selected events: 0">
                      <padding>
                         <Insets top="10.0" />
                      </padding>
@@ -58,15 +58,15 @@
             </VBox>
          </children>
       </HBox>
-      <TableView prefHeight="350.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
+      <TableView fx:id="eventsTable" prefHeight="350.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
         <columns>
-          <TableColumn prefWidth="30.0" text="Select" />
-          <TableColumn prefWidth="75.0" text="Date" />
-            <TableColumn prefWidth="75.0" text="Time" />
-            <TableColumn prefWidth="150.0" text="Event" />
-            <TableColumn prefWidth="150.0" text="Location" />
-            <TableColumn prefWidth="75.0" text="Status" />
-            <TableColumn prefWidth="75.0" text="Details" />
+          <TableColumn fx:id="selectColumn" prefWidth="30.0" text="Select" />
+          <TableColumn fx:id="dateColumn" prefWidth="75.0" text="Date" />
+            <TableColumn fx:id="timeColumn" prefWidth="75.0" text="Time" />
+            <TableColumn fx:id="eventColumn" prefWidth="150.0" text="Event" />
+            <TableColumn fx:id="locationColumn" prefWidth="150.0" text="Location" />
+            <TableColumn fx:id="statusColumn" prefWidth="75.0" text="Status" />
+            <TableColumn fx:id="detailsColumn" prefWidth="75.0" text="Details" />
         </columns>
          <columnResizePolicy>
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
