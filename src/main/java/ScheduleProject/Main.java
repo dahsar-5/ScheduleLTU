@@ -8,13 +8,13 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-public class MainView extends Application {
+public class Main extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
 
         FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("MainView.fxml") //need to add name here for scenebuilder
+                getClass().getResource("/A4.fxml")
         );
 
         Scene scene = new Scene(loader.load());
@@ -25,6 +25,6 @@ public class MainView extends Application {
     }
 
     public static void main(String[] args) {
-        Application.launch(MainView.class, args);
+        Application.launch(Main.class, args);
     }
 }
